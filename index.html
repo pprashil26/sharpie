@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<meta name="lifeapps-build" content="1.4.3">
+<meta name="lifeapps-build" content="1.4.4">
 <title>BLOKK | Life Apps</title>
 <!-- Visual in this file was generated with Microsoft Copilot. -->
 <!-- Legacy update checker compatibility: <title>Today's Plan | Life Apps</title> -->
@@ -47,15 +47,15 @@ button.task-title,button.weekly-title,button.project-name{display:block;width:10
 .view-tabs .view-tab.active{border-bottom-color:#000}
 @media(min-width:700px){.view-tabs{margin-top:18px}.view-tabs .view-tab{font-size:12px;letter-spacing:.08em}.blokk-logo{width:265px}}
 </style>
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="blokk-favicon-v144.png">
+<link rel="apple-touch-icon" sizes="180x180" href="blokk-apple-touch-icon-v144.png">
+<link rel="manifest" href="manifest.webmanifest?v=1.4.4">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="BLOKK">
 </head>
 <body>
 <main class="shell">
-<header><h1 class="blokk-heading"><img class="blokk-logo" src="blokk-logo.png" alt="BLOKK by LIFE APPS"></h1><div class="date" id="date"></div></header><nav class="view-tabs" aria-label="Lists"><button type="button" id="todayTab" class="view-tab active" aria-selected="true">TODAY</button><button type="button" id="tasksTab" class="view-tab" aria-selected="false">TASKS</button><button type="button" id="projectsTab" class="view-tab" aria-selected="false">PROJECTS</button><button type="button" id="eventsTab" class="view-tab" aria-selected="false">EVENTS</button><button type="button" id="notesTab" class="view-tab" aria-selected="false">NOTES</button></nav>
+<header><h1 class="blokk-heading"><img class="blokk-logo" src="blokk-logo-v144.png" alt="BLOKK by LIFE APPS"></h1><div class="date" id="date"></div></header><nav class="view-tabs" aria-label="Lists"><button type="button" id="todayTab" class="view-tab active" aria-selected="true">TODAY</button><button type="button" id="tasksTab" class="view-tab" aria-selected="false">TASKS</button><button type="button" id="projectsTab" class="view-tab" aria-selected="false">PROJECTS</button><button type="button" id="eventsTab" class="view-tab" aria-selected="false">EVENTS</button><button type="button" id="notesTab" class="view-tab" aria-selected="false">NOTES</button></nav>
 <section id="todayView"><form class="add" id="addForm"><label class="add-label" for="newTask" id="nextNum">1.</label><input id="newTask" class="add-input" type="text" maxlength="500" autocomplete="off" placeholder="Write a task…" aria-label="New task"><button class="add-btn" type="submit">ADD</button></form>
 <ol class="list" id="list" aria-label="Today's tasks"></ol>
 
@@ -333,7 +333,7 @@ backup.addEventListener('click',makeBackup);restore.addEventListener('click',cho
 
 <script>
 (()=>{'use strict';
-const VERSION='1.4.3',button=document.getElementById('updateAvailable');
+const VERSION='1.4.4',button=document.getElementById('updateAvailable');
 const EXPECTED_KEY='lifeapps-todays-plan-expected-build',MAX_RETRIES=3;
 let inFlight=false,available=null,retryTimer=0,checkTimer=0,lastChecked=0,failures=0,expectedRetry=null;
 const log=(...args)=>console.debug('[Today Plan updates]',...args);
