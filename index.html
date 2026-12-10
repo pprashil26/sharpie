@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<meta name="lifeapps-build" content="1.4">
+<meta name="lifeapps-build" content="1.4.1">
 <title>Today's Plan | Life Apps</title>
 <style>
 :root{color-scheme:light;--ink:#000;--muted:#666;--line:#e8e8e8;--paper:#fff;--marker:"Arial Black","Arial Bold",Impact,system-ui,sans-serif}
@@ -325,7 +325,7 @@ backup.addEventListener('click',makeBackup);restore.addEventListener('click',cho
 
 <script>
 (()=>{'use strict';
-const VERSION='1.4',button=document.getElementById('updateAvailable');
+const VERSION='1.4.1',button=document.getElementById('updateAvailable');
 const EXPECTED_KEY='lifeapps-todays-plan-expected-build',MAX_RETRIES=3;
 let inFlight=false,available=null,retryTimer=0,checkTimer=0,lastChecked=0,failures=0,expectedRetry=null;
 const log=(...args)=>console.debug('[Today Plan updates]',...args);
@@ -408,15 +408,16 @@ const KEY='lifeapps-todays-plan-notes-v1',categories=['Home','Work','Personal'],
 let notes=[],category='Home',reviewOnly=false,editing=null;
 try{const raw=JSON.parse(PlanStorage.read(KEY)||'[]');if(Array.isArray(raw))notes=raw.filter(n=>n&&typeof n.id==='string'&&typeof n.title==='string'&&typeof n.content==='string'&&categories.includes(n.category))}catch(e){console.warn('Notes could not load',e)}
 function save(next){if(!PlanStorage.write(KEY,JSON.stringify(next))){PlanStorage.notice();return false}notes=next;render();return true}
-function open(id=null){const n=notes.find(x=>x.id===id);editing=n?.id||null;title.value=n?.title||'';content.value=n?.content||'';review.checked=!!n?.review;del.hidden=!n;error.hidden=true;document.getElementById('noteEditorHeading').textContent=n?'EDIT NOTE':'ADD NOTE';dialog.showModal();title.focus()}
+function openNoteEditor(id=null){const n=notes.find(x=>x.id===id);editing=n?.id||null;title.value=n?.title||'';content.value=n?.content||'';review.checked=!!n?.review;del.hidden=!n;error.hidden=true;document.getElementById('noteEditorHeading').textContent=n?'EDIT NOTE':'ADD NOTE';dialog.showModal();title.focus()}
 function close(){editing=null;del.hidden=true;dialog.close()}
 function fail(msg){error.textContent=msg;error.hidden=false}
-document.getElementById('notesAdd').addEventListener('click',()=>open());document.getElementById('noteCancel').addEventListener('click',close);dialog.addEventListener('cancel',()=>{editing=null;del.hidden=true});
+document.getElementById('notesAdd').addEventListener('click',()=>openNoteEditor());document.getElementById('noteCancel').addEventListener('click',close);dialog.addEventListener('cancel',()=>{editing=null;del.hidden=true});
 form.addEventListener('submit',e=>{e.preventDefault();const name=title.value.trim();if(!name){fail('Title is required.');return}const stamp=new Date().toISOString(),next=editing?notes.map(n=>n.id===editing?{...n,title:name,content:content.value,review:review.checked,updatedAt:stamp}:n):[...notes,{id:globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random(),title:name,content:content.value,category,review:review.checked,createdAt:stamp,updatedAt:stamp}];if(save(next))close();else fail('Save failed. Existing data was preserved.')});
 del.addEventListener('click',()=>{if(!editing||!confirm('Delete this note?'))return;if(save(notes.filter(n=>n.id!==editing)))close();else fail('Delete failed. Note was preserved.')});
 document.querySelectorAll('.notes-category').forEach(b=>b.addEventListener('click',()=>{category=b.dataset.noteCategory;document.querySelectorAll('.notes-category').forEach(x=>x.classList.toggle('active',x===b));render()}));
+list.addEventListener('click',event=>{const target=event.target.closest('button[data-note-id]');if(!target||!list.contains(target))return;event.preventDefault();openNoteEditor(target.dataset.noteId)});
 document.getElementById('notesReviewFilter').addEventListener('click',e=>{reviewOnly=!reviewOnly;e.currentTarget.setAttribute('aria-pressed',String(reviewOnly));e.currentTarget.textContent=reviewOnly?'★ REVIEW':'☆ REVIEW';render()});
-function render(){list.replaceChildren();const entries=notes.filter(n=>n.category===category&&(!reviewOnly||n.review)).sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt)||b.createdAt.localeCompare(a.createdAt));if(!entries.length){const p=document.createElement('p');p.className='note-empty';p.textContent='No notes.';list.append(p);return}for(const n of entries){const item=document.createElement('article');item.className='note-entry';const button=document.createElement('button');button.type='button';button.className='note-entry-title';button.textContent=n.title;button.addEventListener('click',()=>open(n.id));const preview=document.createElement('div');preview.className='note-preview';preview.textContent=n.content;const meta=document.createElement('div');meta.className='note-entry-meta';const when=new Date(n.updatedAt);meta.textContent='Updated '+(Number.isFinite(when.getTime())?when.toLocaleDateString(undefined,{day:'numeric',month:'short'}):'')+(n.review?' · ★ REVIEW':'');item.append(button);if(n.content)item.append(preview);item.append(meta);list.append(item)}}
+function render(){list.replaceChildren();const entries=notes.filter(n=>n.category===category&&(!reviewOnly||n.review)).sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt)||b.createdAt.localeCompare(a.createdAt));if(!entries.length){const p=document.createElement('p');p.className='note-empty';p.textContent='No notes.';list.append(p);return}for(const n of entries){const item=document.createElement('article');item.className='note-entry';const button=document.createElement('button');button.type='button';button.className='note-entry-title';button.textContent=n.title;button.dataset.noteId=n.id;button.setAttribute('aria-label','Edit note: '+n.title);const preview=document.createElement('div');preview.className='note-preview';preview.textContent=n.content;const meta=document.createElement('div');meta.className='note-entry-meta';const when=new Date(n.updatedAt);meta.textContent='Updated '+(Number.isFinite(when.getTime())?when.toLocaleDateString(undefined,{day:'numeric',month:'short'}):'')+(n.review?' · ★ REVIEW':'');item.append(button);if(n.content)item.append(preview);item.append(meta);list.append(item)}}
 render();
 })();
 </script>
