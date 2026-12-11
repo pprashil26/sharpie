@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<meta name="lifeapps-build" content="1.5.1">
+<meta name="lifeapps-build" content="1.5.2">
 <title>BLOKK | Life Apps</title>
 <!-- Visual in this file was generated with Microsoft Copilot. -->
 <!-- Legacy update checker compatibility: <title>Today's Plan | Life Apps</title> -->
@@ -64,6 +64,18 @@ button.task-title,button.weekly-title,button.project-name{display:block;width:10
 .quick-order-menu{position:fixed;z-index:250;min-width:165px;padding:4px;background:#fff;border:1px solid #d5d5d5;border-radius:5px;box-shadow:0 5px 15px #0002}.quick-order-menu button{display:block;width:100%;min-height:40px;padding:9px 12px;border:0;background:none;color:#222;text-align:left;font:800 11px Arial,sans-serif;letter-spacing:.025em}.quick-order-menu button:disabled{color:#aaa}.quick-order-menu button:focus-visible{outline:2px solid #111;outline-offset:-2px}
 .voice-footer-button{border:0;background:none;color:#111;min-width:44px;min-height:44px;padding:6px;font:22px Arial,sans-serif;cursor:pointer}.voice-footer-button:focus-visible{outline:2px solid #111}.voice-dialog{width:min(420px,calc(100% - 24px));max-height:85dvh;overflow:auto;box-sizing:border-box;padding:20px;border:1px solid #ccc;border-radius:8px;background:#fff;color:#111;box-shadow:0 12px 35px #0002}.voice-dialog::backdrop{background:#0006}.voice-dialog h2{font:900 24px/1.2 var(--marker);letter-spacing:-.01em;margin:0 0 12px}.voice-dialog #voiceDestination{font:800 11px Arial,sans-serif;color:#777;letter-spacing:.06em}.voice-dialog #voiceState{font:700 13px Arial,sans-serif;color:#555}.voice-dialog #voiceTranscript{display:block;width:100%;box-sizing:border-box;min-height:110px;max-height:38dvh;padding:10px;border:1px solid #ccc;background:#fff;color:#000;resize:vertical;font:900 24px/1.2 var(--marker);letter-spacing:-.01em}.voice-dialog #voiceError{font:12px Arial,sans-serif;color:#922}.voice-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;margin-top:15px}.voice-actions button{border:0;background:none;color:#333;padding:9px;font:800 11px Arial,sans-serif;min-height:40px}.voice-actions #voiceSave{background:#111;color:#fff;border-radius:3px}.voice-actions button:disabled{opacity:.35}
 .voice-entry-button{flex:0 0 38px;display:inline-flex;align-items:center;justify-content:center;width:38px;height:40px;min-width:38px;min-height:40px;margin:0;padding:0;border:0;background:transparent;color:#111;font:20px/1 Arial,sans-serif;cursor:pointer}.voice-entry-button:focus-visible{outline:2px solid #111;outline-offset:2px}.voice-entry-button span{display:block;line-height:1}.add .add-input{min-width:0;flex:1 1 auto}@media(max-width:360px){.add{gap:7px}.voice-entry-button{flex-basis:36px;width:36px;min-width:36px}}
+/* V1.5.2: Focused navigation. Original hidden tab elements retained for module compatibility. */
+.view-tabs{display:flex;align-items:stretch;justify-content:flex-start;gap:clamp(20px,6vw,52px);position:sticky;width:100%;overflow:visible;white-space:nowrap}
+.view-tabs>.view-tab{display:inline-flex;flex:0 0 auto;min-height:44px;min-width:0;justify-content:flex-start;text-align:left;padding:10px 0 7px;font:800 11px/1.2 Arial,sans-serif;letter-spacing:.06em;border-bottom:2px solid transparent}
+.view-tabs>.view-tab.active{border-bottom-color:#000}
+.blokk-nav-menu-wrap{position:relative;display:flex;align-items:stretch;margin-left:auto;flex:0 0 44px}
+.blokk-more-tab{display:flex;align-items:center;justify-content:flex-end;width:44px;min-height:44px;padding:8px 0;border:0;border-bottom:2px solid transparent;background:#fff;color:#000}
+.blokk-more-tab.active{border-bottom-color:#000}
+.blokk-burger{display:flex;flex-direction:column;gap:4px;align-items:flex-start;width:24px}.blokk-burger i{display:block;width:23px;height:3px;background:#000;border-radius:1px;clip-path:polygon(0 0,100% 0,91% 100%,0 100%)}
+.blokk-nav-menu{position:absolute;right:0;top:calc(100% + 3px);z-index:70;min-width:155px;padding:5px;background:#fff;border:1px solid #ddd;border-radius:4px;box-shadow:0 5px 16px #0002}
+.blokk-nav-menu button{display:block;width:100%;min-height:44px;padding:10px 13px;border:0;background:#fff;color:#333;text-align:left;font:800 11px Arial,sans-serif;letter-spacing:.06em}
+.blokk-nav-menu button:focus-visible,.blokk-more-tab:focus-visible{outline:2px solid #000;outline-offset:2px}
+@media(max-width:360px){.view-tabs{gap:clamp(14px,5vw,20px)}.view-tabs>.view-tab{font-size:10px;letter-spacing:.025em}}
 </style>
 <link rel="icon" type="image/png" href="blokk-favicon-v1441.png">
 <link rel="apple-touch-icon" sizes="180x180" href="blokk-apple-touch-icon-v1441.png">
@@ -73,7 +85,7 @@ button.task-title,button.weekly-title,button.project-name{display:block;width:10
 </head>
 <body>
 <main class="shell">
-<header><div class="blokk-header-row"><h1 class="blokk-heading"><img class="blokk-logo" src="blokk-logo-v1441.png" alt="BLOKK by LIFE APPS"></h1><button type="button" id="openBlokkHelp" class="blokk-help-trigger" aria-label="Open BLOKK Help" title="Help">?</button></div><div class="date" id="date"></div></header><nav class="view-tabs" aria-label="Lists"><button type="button" id="todayTab" class="view-tab active" aria-selected="true">TODAY</button><button type="button" id="tasksTab" class="view-tab" aria-selected="false">TASKS</button><button type="button" id="projectsTab" class="view-tab" aria-selected="false">PROJECTS</button><button type="button" id="eventsTab" class="view-tab" aria-selected="false">EVENTS</button><button type="button" id="notesTab" class="view-tab" aria-selected="false">NOTES</button></nav>
+<header><div class="blokk-header-row"><h1 class="blokk-heading"><img class="blokk-logo" src="blokk-logo-v1441.png" alt="BLOKK by LIFE APPS"></h1><button type="button" id="openBlokkHelp" class="blokk-help-trigger" aria-label="Open BLOKK Help" title="Help">?</button></div><div class="date" id="date"></div></header><nav class="view-tabs" aria-label="Lists"><button type="button" id="todayTab" class="view-tab active" aria-selected="true">TODAY</button><button type="button" id="tasksTab" class="view-tab" aria-selected="false">TASKS</button><button type="button" id="notesTab" class="view-tab" aria-selected="false">NOTES</button><button type="button" id="projectsTab" class="view-tab" aria-selected="false" hidden>PROJECTS</button><button type="button" id="eventsTab" class="view-tab" aria-selected="false" hidden>EVENTS</button><div class="blokk-nav-menu-wrap"><button type="button" id="moreTab" class="blokk-more-tab" aria-label="More: Projects and Events" aria-haspopup="true" aria-expanded="false" aria-controls="blokkNavMenu"><span class="blokk-burger" aria-hidden="true"><i></i><i></i><i></i></span></button><div id="blokkNavMenu" class="blokk-nav-menu" hidden><button type="button" data-open-view="projects">PROJECTS</button><button type="button" data-open-view="events">EVENTS</button></div></div></nav>
 <section id="todayView"><form class="add" id="addForm"><label class="add-label" for="newTask" id="nextNum">1.</label><input id="newTask" class="add-input" type="text" maxlength="500" autocomplete="off" placeholder="Write a task…" aria-label="New task"><button type="button" class="voice-entry-button" aria-label="Voice capture" title="Voice capture"><span aria-hidden="true">🎙︎</span></button><button class="add-btn" type="submit">ADD</button></form>
 <ol class="list" id="list" aria-label="Today's tasks"></ol>
 
@@ -390,7 +402,7 @@ backup.addEventListener('click',makeBackup);restore.addEventListener('click',cho
 
 <script>
 (()=>{'use strict';
-const VERSION='1.5.1',button=document.getElementById('updateAvailable');
+const VERSION='1.5.2',button=document.getElementById('updateAvailable');
 const EXPECTED_KEY='lifeapps-todays-plan-expected-build',MAX_RETRIES=3;
 let inFlight=false,available=null,retryTimer=0,checkTimer=0,lastChecked=0,failures=0,expectedRetry=null;
 const log=(...args)=>console.debug('[Today Plan updates]',...args);
@@ -520,5 +532,21 @@ const after=load(session.key),newRecords=after.filter(x=>!before.some(y=>y.id===
 if(!record||after.length!==before.length+1){if(after.length>before.length){session.uncertain=true;throw Error('A record may have been saved. Check the list before retrying')}throw Error('Could not verify saved record')}close();
 }catch(e){busy=false;report('Save not verified: '+e.message+'. Your transcript is still here.');controls()}}
 triggers.forEach(trigger=>trigger.addEventListener('click',open));cancel.addEventListener('click',close);stopBtn.addEventListener('click',()=>{if(recognizer){const r=recognizer;try{r.stop()}catch(e){terminate()}state.textContent='Finishing recognition…';stopBtn.disabled=true}});retry.addEventListener('click',()=>{if(!session)return;text.value='';if(Recognition)listen();else report('Recognition unavailable; type instead.')});save.addEventListener('click',saveCapture);text.addEventListener('input',controls);dialog.addEventListener('cancel',e=>{e.preventDefault();close()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&recognizer){terminate();state.textContent='Interrupted. Review the text or retry.';heading.textContent='REVIEW CAPTURE'}});window.addEventListener('pagehide',terminate);
+})();
+</script><script>
+(()=>{'use strict';
+const more=document.getElementById('moreTab'),menu=document.getElementById('blokkNavMenu'),wrap=more.parentElement;
+const tabs={projects:document.getElementById('projectsTab'),events:document.getElementById('eventsTab')};
+function close(){menu.hidden=true;more.setAttribute('aria-expanded','false')}
+function sync(){const active=!!(tabs.projects.classList.contains('active')||tabs.events.classList.contains('active'));more.classList.toggle('active',active);more.setAttribute('aria-current',active?'page':'false')}
+more.addEventListener('click',e=>{e.stopPropagation();const open=menu.hidden;menu.hidden=!open;more.setAttribute('aria-expanded',String(open));sync()});
+menu.querySelectorAll('[data-open-view]').forEach(b=>b.addEventListener('click',()=>{const tab=tabs[b.dataset.openView];close();tab.click();sync()}));
+for(const id of ['todayTab','tasksTab','notesTab'])document.getElementById(id).addEventListener('click',()=>{close();sync()});
+document.addEventListener('pointerdown',e=>{if(!wrap.contains(e.target))close()},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){close();more.focus()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)close()});
+window.addEventListener('pageshow',()=>{close();sync()});
+const observer=new MutationObserver(sync);for(const tab of [document.getElementById('todayTab'),document.getElementById('tasksTab'),document.getElementById('notesTab'),tabs.projects,tabs.events])observer.observe(tab,{attributes:true,attributeFilter:['class']});
+sync();
 })();
 </script></body></html>
