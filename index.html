@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<meta name="lifeapps-build" content="1.4.7">
+<meta name="lifeapps-build" content="1.4.7.1">
 <title>BLOKK | Life Apps</title>
 <!-- Visual in this file was generated with Microsoft Copilot. -->
 <!-- Legacy update checker compatibility: <title>Today's Plan | Life Apps</title> -->
@@ -131,7 +131,7 @@ return {read,write,transaction,notice,indicator,getStatus:()=>state,exportData:(
 
 <script>
 window.PlanDragGate=(()=>{'use strict';
-const HOLD_MS=250,MIN_MOVE=8;let pending=null,active=null;
+const HOLD_MS=250,MIN_MOVE=12;let pending=null,active=null;
 function clearPending(){if(!pending)return;const p=pending;clearTimeout(p.timer);window.removeEventListener('pointermove',p.move,true);window.removeEventListener('pointerup',p.stop,true);window.removeEventListener('pointercancel',p.stop,true);window.removeEventListener('blur',p.stop,true);pending=null}
 function start(e,element,activate){if(e.pointerType==='mouse'){activate(e);return}if(!e.isPrimary||pending||active)return;
 const p={id:e.pointerId,x:e.clientX,y:e.clientY,element,activate,timer:0};
@@ -141,7 +141,8 @@ window.addEventListener('pointermove',p.move,true);window.addEventListener('poin
 p.timer=setTimeout(()=>{if(pending!==p||!element.isConnected)return;clearPending();active={id:p.id,x:p.x,y:p.y,ready:false};activate({pointerId:p.id,pointerType:'touch',isPrimary:true,button:0,clientX:p.x,clientY:p.y,preventDefault(){}})},HOLD_MS);pending=p;
 }
 function canMove(e){if(!active||active.id!==e.pointerId)return true;if(!active.ready&&Math.hypot(e.clientX-active.x,e.clientY-active.y)<MIN_MOVE)return false;active.ready=true;return true}
-function end(e){if(active&&(e.type==='blur'||e.pointerId===active.id))active=null}
+function end(e){if(active&&(e.type==='blur'||e.type==='visibilitychange'||e.pointerId===active.id))active=null;clearPending()}
+window.addEventListener('blur',()=>end({type:'blur'}));window.addEventListener('pagehide',()=>end({type:'blur'}));document.addEventListener('visibilitychange',()=>{if(document.hidden)end({type:'visibilitychange'})});
 return {start,canMove,end};
 })();
 </script>
@@ -166,7 +167,7 @@ let tasks=[];try{const parsed=JSON.parse(PlanStorage.read(KEY)||'[]');if(Array.i
 function save(){const ok=PlanStorage.write(KEY,JSON.stringify(tasks));if(!ok)PlanStorage.notice();return ok}
 function autoHeight(el){el.style.height='auto';el.style.height=Math.max(el.scrollHeight,el.classList.contains('task-title')?42:32)+'px'}
 function renumber(){[...list.children].forEach((el,i)=>el.querySelector('.number').textContent=(i+1)+'.');nextNum.textContent=(tasks.length+1)+'.'}
-function syncOrder(){const byId=new Map(tasks.map(t=>[t.id,t]));tasks=[...list.children].map(el=>byId.get(el.dataset.id)).filter(Boolean);save();renumber()}
+function syncOrder(){const original=tasks.slice(),byId=new Map(tasks.map(t=>[t.id,t]));const ordered=[...list.children].map(el=>byId.get(el.dataset.id)).filter(Boolean);if(ordered.length!==original.length){render();return false}tasks=ordered;if(!save()){tasks=original;render();return false}renumber();return true}
 function render(){list.replaceChildren();tasks.forEach(t=>{
 const li=document.createElement('li');li.className='entry';li.dataset.id=t.id;li.dataset.status=t.status;
 const num=document.createElement('span');num.className='number';num.setAttribute('aria-hidden','true');
@@ -194,6 +195,7 @@ function startDragCore(ev,li,handle){
  window.addEventListener('pointerup',endDrag);
  window.addEventListener('pointercancel',cancelDrag);
  window.addEventListener('blur',cancelDrag);
+ window.addEventListener('pagehide',cancelDrag);
  drag.raf=requestAnimationFrame(dragFrame);
 }
 function placeAt(y){
@@ -230,10 +232,12 @@ function cleanupDrag(commit){
  window.removeEventListener('pointerup',endDrag);
  window.removeEventListener('pointercancel',cancelDrag);
  window.removeEventListener('blur',cancelDrag);
+ window.removeEventListener('pagehide',cancelDrag);
+ PlanDragGate.end({pointerId:d.id});
  if(commit)syncOrder();else render();
 }
 function endDrag(ev){if(drag&&ev.pointerId===drag.id)cleanupDrag(true)}
-function cancelDrag(ev){PlanDragGate.end(ev);if(drag&&(!ev.pointerId||ev.pointerId===drag.id))cleanupDrag(false)}
+function cancelDrag(ev){if(drag&&(!ev.pointerId||ev.pointerId===drag.id))cleanupDrag(false);else PlanDragGate.end(ev)}
 form.addEventListener('submit',ev=>{ev.preventDefault();const title=newTask.value.trim();if(!title)return;tasks.push({id:globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random(),title,status:statuses[0],note:''});save();newTask.value='';render();newTask.focus()});render();window.addEventListener('lifeapps-today-imported',()=>{try{const raw=JSON.parse(PlanStorage.read(KEY)||'[]');if(Array.isArray(raw)){tasks=raw.filter(x=>x&&typeof x.id==='string'&&typeof x.title==='string');render()}}catch(e){console.warn('Today refresh failed',e)}});
 })();
 
@@ -361,7 +365,7 @@ backup.addEventListener('click',makeBackup);restore.addEventListener('click',cho
 
 <script>
 (()=>{'use strict';
-const VERSION='1.4.7',button=document.getElementById('updateAvailable');
+const VERSION='1.4.7.1',button=document.getElementById('updateAvailable');
 const EXPECTED_KEY='lifeapps-todays-plan-expected-build',MAX_RETRIES=3;
 let inFlight=false,available=null,retryTimer=0,checkTimer=0,lastChecked=0,failures=0,expectedRetry=null;
 const log=(...args)=>console.debug('[Today Plan updates]',...args);
