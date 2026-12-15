@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<meta name="lifeapps-build" content="1.6.3.6">
+<meta name="lifeapps-build" content="1.6.3.6.1">
 <title>BLOKK | Life Apps</title>
 <meta name="description" content="BLOKK is a simple, bold space for your daily tasks, weekly plans, notes, projects and events, with voice capture.">
 <link rel="canonical" href="https://pprashil26.github.io/sharpie/">
@@ -441,7 +441,7 @@ backup.addEventListener('click',makeBackup);restore.addEventListener('click',cho
 
 <script>
 (()=>{'use strict';
-const VERSION='1.6.3.6',button=document.getElementById('updateAvailable');
+const VERSION='1.6.3.6.1',button=document.getElementById('updateAvailable');
 const EXPECTED_KEY='lifeapps-todays-plan-expected-build',MAX_RETRIES=3;
 let inFlight=false,available=null,retryTimer=0,checkTimer=0,lastChecked=0,failures=0,expectedRetry=null;
 const log=(...args)=>console.debug('[Today Plan updates]',...args);
@@ -503,13 +503,12 @@ function render(){
  const archive=document.createElement('details');archive.className='events-past-archive';
  const summary=document.createElement('summary');summary.textContent='PAST EVENTS ('+past.length+')';archive.append(summary);
  if(past.length)archive.append(eventList(past));else{const empty=document.createElement('p');empty.className='events-empty';empty.textContent='No past events.';archive.append(empty)}
- root.append(archive);
  const nav=document.createElement('nav');nav.className='quarter-navigation';nav.setAttribute('aria-label','Quarter navigation');
  const prev=button('‹','quarter-arrow',()=>navigate(-1));prev.setAttribute('aria-label','Previous quarter');
  const label=document.createElement('span');label.className='quarter-current-label';label.textContent='Q'+(selectedQ%4+1)+' · '+Math.floor(selectedQ/4);label.setAttribute('aria-live','polite');
  const next=button('›','quarter-arrow',()=>navigate(1));next.setAttribute('aria-label','Next quarter');
  nav.append(prev,label,next);root.append(nav);
- const section=quarter(selectedQ);section.classList.add('quarter-visible');root.append(section);
+ const section=quarter(selectedQ);section.classList.add('quarter-visible');root.append(section);root.append(archive);
  const heading=document.createElement('h2');heading.className='events-upcoming-heading';heading.textContent='UPCOMING EVENTS ('+upcoming.length+')';root.append(heading);
  if(upcoming.length)root.append(eventList(upcoming));else{const empty=document.createElement('p');empty.className='events-empty';empty.textContent='No upcoming events.';root.append(empty)}
 }
