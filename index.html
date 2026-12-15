@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<meta name="lifeapps-build" content="1.6.3.2">
+<meta name="lifeapps-build" content="1.6.3.3">
 <title>BLOKK | Life Apps</title>
 <meta name="description" content="BLOKK is a simple, bold space for your daily tasks, weekly plans, notes, projects and events, with voice capture.">
 <link rel="canonical" href="https://pprashil26.github.io/sharpie/">
@@ -97,9 +97,12 @@ button.task-title,button.weekly-title,button.project-name{display:block;width:10
 /* BLOKK V1.6.0 Inventory: monochrome Sharpie list, compact and mobile-safe. */
 .inventory-top{display:flex;justify-content:space-between;align-items:center;padding:14px 0 8px}.inventory-headline{font:900 26px/1.1 var(--marker);letter-spacing:-.01em}.inventory-top button,.inventory-controls select{border:0;background:#fff;color:#111;font:800 11px Arial,sans-serif;min-height:40px}.inventory-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-bottom:1px solid #ddd;padding:7px 0 12px}.inventory-controls input[type=search]{flex:1 1 125px;min-width:0;max-width:100%;padding:9px;border:1px solid #ddd;border-radius:3px;background:#fff;color:#111;font:14px Arial,sans-serif}.inventory-controls select{flex:0 1 145px;min-width:0;max-width:100%}.inventory-date-only{font:800 10px Arial,sans-serif;color:#555;white-space:nowrap}.inventory-alphabet{display:flex;flex-wrap:wrap;gap:2px;padding:10px 0}.inventory-alphabet button{border:0;background:#fff;color:#777;min-width:23px;min-height:29px;font:800 11px Arial,sans-serif}.inventory-alphabet button:disabled{color:#ddd}.inventory-letter{font:900 19px var(--marker);padding:12px 0 5px;border-bottom:1px solid #ccc}.inventory-row{display:block;width:100%;padding:10px 0;border:0;border-bottom:1px solid #eee;background:#fff;color:#111;text-align:left;cursor:pointer}.inventory-row-title{display:block;font:900 24px/1.2 var(--marker);letter-spacing:-.01em;overflow-wrap:anywhere}.inventory-row-detail{display:block;font:13px/1.45 Arial,sans-serif;color:#555;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:3px}.inventory-row-meta{display:block;font:800 10px Arial,sans-serif;color:#888;margin-top:5px}.inventory-empty{font:13px Arial,sans-serif;color:#888;padding:15px 0}.inventory-editor{width:min(420px,calc(100% - 24px));max-height:85dvh;overflow:auto;border:1px solid #ccc;border-radius:8px;padding:20px;background:#fff;color:#111;box-sizing:border-box}.inventory-editor::backdrop{background:#0006}.inventory-editor h2{font:900 23px var(--marker);margin:0 0 12px}.inventory-editor label{display:block;margin:12px 0 5px;font:800 11px Arial,sans-serif}.inventory-editor input,.inventory-editor textarea,.inventory-editor select{display:block;width:100%;box-sizing:border-box;padding:10px;border:1px solid #ccc;border-radius:3px;background:#fff;color:#111;font:15px Arial,sans-serif}.inventory-editor #inventoryTitle{font:900 24px/1.2 var(--marker);letter-spacing:-.01em}.inventory-editor textarea{min-height:90px;resize:vertical}.inventory-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;margin-top:16px}.inventory-actions button{border:0;background:#fff;color:#111;padding:10px 7px;min-height:40px;font:800 10px Arial,sans-serif}.inventory-actions button[type=submit]{background:#111;color:#fff;border-radius:3px}.inventory-actions #inventoryDelete{color:#922;margin-right:auto}.inventory-actions button[hidden]{display:none!important}#inventoryError{font:12px Arial,sans-serif;color:#922}
 .inventory-task-status{margin-left:auto;margin-right:12px;font:800 10px Arial,sans-serif;color:#444}.inventory-actions button:disabled{opacity:.5}.inventory-row-icon{display:inline-block;font:18px/1 Arial,sans-serif;vertical-align:baseline;margin-right:10px;letter-spacing:normal}
-/* V1.6.3: Tasks-only, nonpersistent Back to Top control. */
-.tasks-back-to-top{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(65px + env(safe-area-inset-bottom));z-index:90;display:flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0;border:1px solid #d7d7d7;border-radius:6px;background:#fff;color:#111;font:900 26px/1 var(--marker);box-shadow:none;cursor:pointer;touch-action:manipulation}
-.tasks-back-to-top{display:none!important}.tasks-back-to-top.at-top{opacity:.35}body:has(#tasksView:not([hidden])):not(:has(dialog[open])) .tasks-back-to-top{display:flex!important}.tasks-back-to-top:focus-visible{outline:2px solid #111;outline-offset:2px}
+/* V1.6.3.3: Explicit Tasks-only fixed control, no :has() or hidden-attribute dependency. */
+.tasks-back-to-top{position:fixed!important;right:14px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:1005!important;display:none!important;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid #c8c8c8;border-radius:6px;background:#fff;color:#111;font:900 27px/1 var(--marker);box-shadow:none;cursor:pointer;touch-action:manipulation;opacity:1}
+body.blokk-tasks-visible .tasks-back-to-top{display:flex!important}
+body.blokk-tasks-visible .tasks-back-to-top.at-top{opacity:.35}
+body.blokk-dialog-open .tasks-back-to-top{display:none!important}
+.tasks-back-to-top:focus-visible{outline:2px solid #111;outline-offset:2px}
 @media(min-width:700px){.tasks-back-to-top{right:24px}}
 </style>
 <link rel="icon" type="image/png" href="blokk-favicon-v1441.png">
@@ -428,7 +431,7 @@ backup.addEventListener('click',makeBackup);restore.addEventListener('click',cho
 
 <script>
 (()=>{'use strict';
-const VERSION='1.6.3.2',button=document.getElementById('updateAvailable');
+const VERSION='1.6.3.3',button=document.getElementById('updateAvailable');
 const EXPECTED_KEY='lifeapps-todays-plan-expected-build',MAX_RETRIES=3;
 let inFlight=false,available=null,retryTimer=0,checkTimer=0,lastChecked=0,failures=0,expectedRetry=null;
 const log=(...args)=>console.debug('[Today Plan updates]',...args);
@@ -666,17 +669,25 @@ search.addEventListener('input',render);filter.addEventListener('change',render)
 })();
 </script><script>
 (()=>{'use strict';
-const button=document.getElementById('tasksBackToTop'),tasks=document.getElementById('tasksView');
+const button=document.getElementById('tasksBackToTop'),tasks=document.getElementById('tasksView'),tab=document.getElementById('tasksTab');
+if(!button||!tasks||!tab)return;
 let scheduled=false;
-function refresh(){scheduled=false;button.classList.toggle('at-top',window.scrollY<=30);button.setAttribute('aria-disabled',String(window.scrollY<=30))}
+function refresh(){
+ scheduled=false;
+ const active=!tasks.hasAttribute('hidden')||tab.getAttribute('aria-selected')==='true';
+ document.body.classList.toggle('blokk-tasks-visible',active);
+ document.body.classList.toggle('blokk-dialog-open',!!document.querySelector('dialog[open]'));
+ button.classList.toggle('at-top',window.scrollY<=30);
+ button.setAttribute('aria-disabled',String(window.scrollY<=30));
+}
 function schedule(){if(scheduled)return;scheduled=true;requestAnimationFrame(refresh)}
-button.addEventListener('click',()=>{window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})});
+button.addEventListener('click',()=>{window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});schedule()});
 window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule,{passive:true});window.addEventListener('pageshow',schedule);
 document.addEventListener('visibilitychange',schedule);
-// The app changes views by toggling hidden, without a navigation event.
 new MutationObserver(schedule).observe(tasks,{attributes:true,attributeFilter:['hidden']});
-// Hide behind open modal dialogs without interfering with their controls.
-document.addEventListener('click',schedule,true);document.addEventListener('keydown',schedule,true);
-schedule();
+new MutationObserver(schedule).observe(tab,{attributes:true,attributeFilter:['aria-selected','class']});
+document.querySelectorAll('dialog').forEach(d=>{d.addEventListener('close',schedule);d.addEventListener('cancel',schedule)});
+document.addEventListener('click',schedule,true);
+refresh();
 })();
 </script></body></html>
