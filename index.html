@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<meta name="lifeapps-build" content="1.6.3.6.1">
+<meta name="lifeapps-build" content="1.6.3.6.2">
 <title>BLOKK | Life Apps</title>
 <meta name="description" content="BLOKK is a simple, bold space for your daily tasks, weekly plans, notes, projects and events, with voice capture.">
 <link rel="canonical" href="https://pprashil26.github.io/sharpie/">
@@ -106,6 +106,7 @@ body.blokk-dialog-open .tasks-back-to-top{display:none!important}
 @media(min-width:700px){.tasks-back-to-top{right:24px}}
 /* V1.6.3.6: Past first, current quarter calendar, upcoming events. */
 .events-past-archive{border-bottom:1px solid #ddd;margin:10px 0 8px}.events-past-archive>summary{cursor:pointer;list-style:none;min-height:42px;display:flex;align-items:center;font:800 11px Arial,sans-serif;letter-spacing:.08em;color:#555}.events-past-archive>summary::-webkit-details-marker{display:none}.events-past-archive>summary::before{content:'▸';margin-right:9px;font-size:14px}.events-past-archive[open]>summary::before{content:'▾'}.events-upcoming-heading{font:800 12px Arial,sans-serif;letter-spacing:.09em;margin:12px 0 4px}.event-item{padding:6px 0}
+.events-quarter-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}.events-quarter-heading .events-quarter-label{margin:0;min-width:0}.events-quarter-heading .events-add{flex:0 0 auto;min-height:40px;padding:8px 0;text-align:right;white-space:nowrap}@media(max-width:360px){.events-quarter-heading{gap:6px}.events-quarter-heading .events-add{font-size:10px}}
 </style>
 <link rel="icon" type="image/png" href="blokk-favicon-v1441.png">
 <link rel="apple-touch-icon" sizes="180x180" href="blokk-apple-touch-icon-v1441.png">
@@ -441,7 +442,7 @@ backup.addEventListener('click',makeBackup);restore.addEventListener('click',cho
 
 <script>
 (()=>{'use strict';
-const VERSION='1.6.3.6.1',button=document.getElementById('updateAvailable');
+const VERSION='1.6.3.6.2',button=document.getElementById('updateAvailable');
 const EXPECTED_KEY='lifeapps-todays-plan-expected-build',MAX_RETRIES=3;
 let inFlight=false,available=null,retryTimer=0,checkTimer=0,lastChecked=0,failures=0,expectedRetry=null;
 const log=(...args)=>console.debug('[Today Plan updates]',...args);
@@ -491,9 +492,9 @@ deleteButton.addEventListener('click',()=>{if(!editing)return;const event=events
 function validDate(k){if(!/^\d{4}-\d{2}-\d{2}$/.test(k))return false;const [y,m,d]=k.split('-').map(Number),v=new Date(y,m-1,d,12);return v.getFullYear()===y&&v.getMonth()===m-1&&v.getDate()===d}
 form.addEventListener('submit',e=>{e.preventDefault();const name=title.value.trim(),day=date.value;if(!name||!validDate(day)){error.textContent='Enter a title and valid date.';error.hidden=false;return}const note=notes.value;let next;if(editing){next=events.map(x=>x.id===editing?{...x,title:name,date:day,note}:x)}else{const id=globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random();next=[...events,{id,title:name,date:day,note}]}if(save(next)){selectedQ=quarterId(day);render();close()}else{error.textContent='Could not save event. Existing data was preserved.';error.hidden=false}});
 function button(text,cls,click){const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=text;b.addEventListener('click',click);return b}
-function quarter(q){const y=Math.floor(q/4),index=q%4,section=document.createElement('section');section.className='events-quarter';const h=document.createElement('h2');h.className='events-quarter-label';h.textContent='Q'+(index+1)+' · '+y;const year=document.createElement('div');year.className='events-year';year.textContent=y;section.append(h,year);
+function quarter(q){const y=Math.floor(q/4),index=q%4,section=document.createElement('section');section.className='events-quarter';const h=document.createElement('h2');h.className='events-quarter-label';h.textContent='Q'+(index+1)+' · '+y;const heading=document.createElement('div');heading.className='events-quarter-heading';const add=button('+ ADD EVENT','events-add',()=>openEditor(null,dateKey(new Date(y,index*3,1,12))));heading.append(h,add);const year=document.createElement('div');year.className='events-year';year.textContent=y;section.append(heading,year);
 const months=document.createElement('div');months.className='events-months';for(let i=0;i<3;i++){const m=index*3+i,month=document.createElement('div'),name=document.createElement('h3');name.className='events-month-name';name.textContent=new Intl.DateTimeFormat(undefined,{month:'short'}).format(new Date(y,m,1,12));month.append(name);const grid=document.createElement('div');grid.className='events-days';const offset=(new Date(y,m,1,12).getDay()+6)%7;for(let n=0;n<offset;n++){const blank=document.createElement('span');blank.className='events-day empty';grid.append(blank)}const length=new Date(y,m+1,0,12).getDate();for(let d=1;d<=length;d++){const k=dateKey(new Date(y,m,d,12)),has=events.some(e=>e.date===k),b=button(String(d),'events-day'+(has?' has-event':'')+(k===dateKey(today)?' is-today':''),()=>openEditor(null,k));b.setAttribute('aria-label',k+(has?', event scheduled':''));grid.append(b)}month.append(grid);months.append(month)}section.append(months);
-const actions=document.createElement('div');actions.className='events-quarter-actions';actions.append(button('+ ADD EVENT','events-add',()=>openEditor(null,dateKey(new Date(y,index*3,1,12)))));section.append(actions);return section}
+return section}
 function eventList(items){const list=document.createElement('ol');list.className='events-list';for(const e of items){const li=document.createElement('li');li.className='event-item';const dt=document.createElement('div');dt.className='event-date-label';const [ey,em,ed]=e.date.split('-').map(Number);dt.textContent=dayFmt.format(new Date(ey,em-1,ed,12)).toUpperCase();const name=button(e.title,'event-title',()=>openEditor(e.id));const note=document.createElement('div');note.className='event-note';note.textContent=e.note;li.append(dt,name);if(e.note)li.append(note);list.append(li)}return list}
 function render(){
  root.replaceChildren();
