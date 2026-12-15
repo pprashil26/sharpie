@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<meta name="lifeapps-build" content="1.7.1">
+<meta name="lifeapps-build" content="1.7.1.1">
 <title>BLOKK | Life Apps</title>
 <meta name="description" content="BLOKK is a simple, bold space for your daily tasks, weekly plans, notes, projects and events, with voice capture.">
 <link rel="canonical" href="https://pprashil26.github.io/sharpie/">
@@ -109,7 +109,7 @@ body.blokk-dialog-open .tasks-back-to-top{display:none!important}
 .events-quarter-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}.events-quarter-heading .events-quarter-label{margin:0;min-width:0}.events-quarter-heading .events-add{flex:0 0 auto;min-height:40px;padding:8px 0;text-align:right;white-space:nowrap}@media(max-width:360px){.events-quarter-heading{gap:6px}.events-quarter-heading .events-add{font-size:10px}}
 .source-task-row{display:flex;align-items:flex-start;gap:8px;min-width:0}.source-task-row>.event-title,.source-task-row>.inventory-row{flex:1 1 auto;min-width:0;width:auto;overflow-wrap:anywhere;white-space:normal}.source-task-row>.inline-task-action{flex:0 0 52px;width:52px;min-height:40px;padding:6px 0;border:0;background:transparent;color:#777;text-align:right;font:800 10px/1.2 Arial,sans-serif;white-space:nowrap;cursor:pointer}.source-task-row>.inline-task-action:disabled{color:#999}.source-task-row>.inline-task-action:focus-visible{outline:2px solid #111;outline-offset:2px}.inventory-task-row{border-bottom:1px solid #eee;align-items:flex-start}.inventory-task-row>.inventory-row{border-bottom:0}.inventory-task-row>.inline-task-action{margin-top:7px}
 .contacts-head{display:flex;justify-content:space-between;align-items:center;padding:14px 0 8px}.contacts-head h2{margin:0;font:900 26px/1.1 var(--marker)}.contacts-head button{border:0;background:none;color:#111;font:800 11px Arial,sans-serif;min-height:40px}.contacts-filters{display:flex;gap:8px;border-bottom:1px solid #ddd;padding:7px 0 12px}.contacts-filters input{flex:1 1 auto;min-width:0;padding:9px;border:1px solid #ddd;border-radius:3px;background:#fff;color:#111;font:14px Arial,sans-serif}.contacts-filters select{flex:0 1 145px;min-width:0;border:0;background:#fff;color:#111;font:800 10px Arial,sans-serif}.contact-letter{font:900 19px var(--marker);padding:12px 0 5px;border-bottom:1px solid #ccc}.contact-row{display:flex;align-items:center;gap:8px;border-bottom:1px solid #eee;min-width:0}.contact-open{flex:1 1 auto;min-width:0;display:block;padding:10px 0;border:0;background:#fff;color:#111;text-align:left}.contact-name{display:block;font:900 24px/1.2 var(--marker);letter-spacing:-.01em;overflow-wrap:anywhere}.contact-meta{display:block;margin-top:4px;font:13px/1.4 Arial,sans-serif;color:#777;overflow-wrap:anywhere}.contact-pin-mark{font:14px Arial,sans-serif;margin-right:7px}.contact-shortcut{display:flex;align-items:center;justify-content:center;flex:0 0 36px;width:36px;height:40px;border:0;background:none;color:#111;font:20px Arial,sans-serif;text-decoration:none}.contacts-pin{display:flex!important;align-items:center;gap:8px}.contacts-pin input{width:18px!important;height:18px}.contacts-empty{font:13px Arial,sans-serif;color:#888;padding:16px 0}.contact-open:focus-visible,.contact-shortcut:focus-visible{outline:2px solid #111;outline-offset:2px}
-.title-highlight-option{display:flex;align-items:center;gap:8px;margin:12px 0 2px;font:800 11px Arial,sans-serif;letter-spacing:.05em;color:#555}.title-highlight-option[hidden]{display:none!important}.title-highlight-option input{width:18px;height:18px;margin:0}.task-title.task-highlighted,.weekly-title.task-highlighted{width:fit-content;max-width:100%;box-shadow:inset 0 -.58em 0 #fff3b8;background:transparent}.entry[data-status="Completed"] .task-title.task-highlighted{box-shadow:none}
+.title-highlight-option{display:flex;align-items:center;gap:8px;margin:12px 0 2px;font:800 11px Arial,sans-serif;letter-spacing:.05em;color:#555}.title-highlight-option[hidden]{display:none!important}.title-highlight-option input{width:18px;height:18px;margin:0}.task-title.task-highlighted,.weekly-title.task-highlighted{width:fit-content;max-width:100%;background:#fff3b8;box-shadow:none;padding-left:.08em;padding-right:.08em}.entry[data-status="Completed"] .task-title.task-highlighted{background:transparent}
 </style>
 <link rel="icon" type="image/png" href="blokk-favicon-v1441.png">
 <link rel="apple-touch-icon" sizes="180x180" href="blokk-apple-touch-icon-v1441.png">
@@ -446,7 +446,7 @@ backup.addEventListener('click',makeBackup);restore.addEventListener('click',cho
 
 <script>
 (()=>{'use strict';
-const VERSION='1.7.1',button=document.getElementById('updateAvailable');
+const VERSION='1.7.1.1',button=document.getElementById('updateAvailable');
 const EXPECTED_KEY='lifeapps-todays-plan-expected-build',MAX_RETRIES=3;
 let inFlight=false,available=null,retryTimer=0,checkTimer=0,lastChecked=0,failures=0,expectedRetry=null;
 const log=(...args)=>console.debug('[Today Plan updates]',...args);
