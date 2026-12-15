@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<meta name="lifeapps-build" content="1.6.3.3">
+<meta name="lifeapps-build" content="1.6.3.4">
 <title>BLOKK | Life Apps</title>
 <meta name="description" content="BLOKK is a simple, bold space for your daily tasks, weekly plans, notes, projects and events, with voice capture.">
 <link rel="canonical" href="https://pprashil26.github.io/sharpie/">
@@ -99,8 +99,8 @@ button.task-title,button.weekly-title,button.project-name{display:block;width:10
 .inventory-task-status{margin-left:auto;margin-right:12px;font:800 10px Arial,sans-serif;color:#444}.inventory-actions button:disabled{opacity:.5}.inventory-row-icon{display:inline-block;font:18px/1 Arial,sans-serif;vertical-align:baseline;margin-right:10px;letter-spacing:normal}
 /* V1.6.3.3: Explicit Tasks-only fixed control, no :has() or hidden-attribute dependency. */
 .tasks-back-to-top{position:fixed!important;right:14px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:1005!important;display:none!important;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid #c8c8c8;border-radius:6px;background:#fff;color:#111;font:900 27px/1 var(--marker);box-shadow:none;cursor:pointer;touch-action:manipulation;opacity:1}
-body.blokk-tasks-visible .tasks-back-to-top{display:flex!important}
-body.blokk-tasks-visible .tasks-back-to-top.at-top{opacity:.35}
+body.blokk-tasks-visible .tasks-back-to-top,body.blokk-today-visible .tasks-back-to-top{display:flex!important}
+body.blokk-tasks-visible .tasks-back-to-top.at-top,body.blokk-today-visible .tasks-back-to-top.at-top{opacity:.35}
 body.blokk-dialog-open .tasks-back-to-top{display:none!important}
 .tasks-back-to-top:focus-visible{outline:2px solid #111;outline-offset:2px}
 @media(min-width:700px){.tasks-back-to-top{right:24px}}
@@ -431,7 +431,7 @@ backup.addEventListener('click',makeBackup);restore.addEventListener('click',cho
 
 <script>
 (()=>{'use strict';
-const VERSION='1.6.3.3',button=document.getElementById('updateAvailable');
+const VERSION='1.6.3.4',button=document.getElementById('updateAvailable');
 const EXPECTED_KEY='lifeapps-todays-plan-expected-build',MAX_RETRIES=3;
 let inFlight=false,available=null,retryTimer=0,checkTimer=0,lastChecked=0,failures=0,expectedRetry=null;
 const log=(...args)=>console.debug('[Today Plan updates]',...args);
@@ -669,13 +669,16 @@ search.addEventListener('input',render);filter.addEventListener('change',render)
 })();
 </script><script>
 (()=>{'use strict';
-const button=document.getElementById('tasksBackToTop'),tasks=document.getElementById('tasksView'),tab=document.getElementById('tasksTab');
-if(!button||!tasks||!tab)return;
+const button=document.getElementById('tasksBackToTop'),tasks=document.getElementById('tasksView'),tab=document.getElementById('tasksTab'),today=document.getElementById('todayView'),todayTab=document.getElementById('todayTab');
+if(!button||!tasks||!tab||!today||!todayTab)return;
 let scheduled=false;
 function refresh(){
  scheduled=false;
  const active=!tasks.hasAttribute('hidden')||tab.getAttribute('aria-selected')==='true';
+ const todayActive=!today.hasAttribute('hidden')||todayTab.getAttribute('aria-selected')==='true';
  document.body.classList.toggle('blokk-tasks-visible',active);
+ document.body.classList.toggle('blokk-today-visible',todayActive);
+ button.setAttribute('aria-label',todayActive?'Back to top of Today':'Back to top of Tasks');
  document.body.classList.toggle('blokk-dialog-open',!!document.querySelector('dialog[open]'));
  button.classList.toggle('at-top',window.scrollY<=30);
  button.setAttribute('aria-disabled',String(window.scrollY<=30));
@@ -686,6 +689,8 @@ window.addEventListener('scroll',schedule,{passive:true});window.addEventListene
 document.addEventListener('visibilitychange',schedule);
 new MutationObserver(schedule).observe(tasks,{attributes:true,attributeFilter:['hidden']});
 new MutationObserver(schedule).observe(tab,{attributes:true,attributeFilter:['aria-selected','class']});
+new MutationObserver(schedule).observe(today,{attributes:true,attributeFilter:['hidden']});
+new MutationObserver(schedule).observe(todayTab,{attributes:true,attributeFilter:['aria-selected','class']});
 document.querySelectorAll('dialog').forEach(d=>{d.addEventListener('close',schedule);d.addEventListener('cancel',schedule)});
 document.addEventListener('click',schedule,true);
 refresh();
