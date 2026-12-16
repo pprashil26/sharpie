@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<meta name="lifeapps-build" content="1.7.3.3">
+<meta name="lifeapps-build" content="1.7.3.3.1">
 <title>BLOKK | Life Apps</title>
 <meta name="description" content="BLOKK is a simple, bold space for your daily tasks, weekly plans, notes, projects and events, with voice capture.">
 <link rel="canonical" href="https://pprashil26.github.io/sharpie/">
@@ -116,6 +116,8 @@ body.blokk-dialog-open .tasks-back-to-top{display:none!important}
 .project-filter-row{display:flex;align-items:center;gap:9px;padding:6px 0}.project-filter-row label{font:800 10px Arial,sans-serif;color:#888}.project-filter-row select{min-height:40px;max-width:min(240px,75%);border:0;background:#fff;color:#333;font:800 11px Arial,sans-serif}.handle[hidden]{display:none!important}.project-task-add{border:0;background:#fff;color:#666;font:800 10px Arial,sans-serif;min-height:40px;padding:8px 0}.project-task-capture{width:min(420px,calc(100% - 24px));max-height:85dvh;overflow:auto;border:1px solid #ccc;border-radius:8px;padding:20px;background:#fff;color:#111;box-sizing:border-box}.project-task-capture::backdrop{background:#0006}.project-task-capture h2{font:900 22px/1.2 var(--marker);margin:0 0 15px}.project-task-capture label{display:block;font:800 11px Arial,sans-serif;margin:12px 0 5px}.project-task-capture textarea,.project-task-capture select{width:100%;box-sizing:border-box;border:1px solid #ddd;border-radius:3px;background:#fff;color:#111;padding:10px;font:15px Arial,sans-serif}.project-task-capture textarea{font:900 21px var(--marker)}.project-task-capture-actions{display:flex;justify-content:flex-end;gap:12px;margin-top:15px}.project-task-capture-actions button{min-height:44px;padding:9px;border:0;background:#fff;font:800 11px Arial,sans-serif}.project-task-capture-actions button[type=submit]{background:#111;color:#fff;border-radius:3px}.project-task-capture-actions button:disabled{opacity:.5}#projectTaskCaptureError{color:#922;font:12px Arial,sans-serif}
 /* V1.7.3.3: Visible note placeholders, existing note content unchanged. */
 .note::placeholder,.weekly-note::placeholder{font-family:var(--marker);font-size:14px;font-weight:900;letter-spacing:-.01em;color:#777;opacity:1}
+/* V1.7.3.3.1: Bold populated task notes; placeholder styling remains separate. */
+.note,.weekly-note{font-family:Arial,sans-serif;font-size:15px;font-weight:700;color:#333;line-height:1.5}
 </style>
 <link rel="icon" type="image/png" href="blokk-favicon-v1441.png">
 <link rel="apple-touch-icon" sizes="180x180" href="blokk-apple-touch-icon-v1441.png">
@@ -533,7 +535,7 @@ backup.addEventListener('click',makeBackup);restore.addEventListener('click',cho
 
 <script>
 (()=>{'use strict';
-const VERSION='1.7.3.3',button=document.getElementById('updateAvailable');
+const VERSION='1.7.3.3.1',button=document.getElementById('updateAvailable');
 const EXPECTED_KEY='lifeapps-todays-plan-expected-build',MAX_RETRIES=3;
 let inFlight=false,available=null,retryTimer=0,checkTimer=0,lastChecked=0,failures=0,expectedRetry=null;
 const log=(...args)=>console.debug('[Today Plan updates]',...args);
