@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<meta name="lifeapps-build" content="1.7.5.2">
+<meta name="lifeapps-build" content="1.7.5.3">
 <title>BLOKK | Life Apps</title>
 <meta name="description" content="BLOKK is a simple, bold space for your daily tasks, weekly plans, notes, projects and events, with voice capture.">
 <link rel="canonical" href="https://pprashil26.github.io/sharpie/">
@@ -535,7 +535,7 @@ function beginWeekReorder(event,row,handle){if(filtered())return;PlanDragGate.st
  window.addEventListener('pointermove',move,{passive:false});window.addEventListener('pointerup',end);window.addEventListener('pointercancel',cancel);window.addEventListener('blur',cancel);d.raf=requestAnimationFrame(frame);
 })}
 
-render();show('today');
+render();show('events');
 })();
 </script>
 
@@ -567,7 +567,7 @@ backup.addEventListener('click',makeBackup);restore.addEventListener('click',cho
 
 <script>
 (()=>{'use strict';
-const VERSION='1.7.5.2',button=document.getElementById('updateAvailable');
+const VERSION='1.7.5.3',button=document.getElementById('updateAvailable');
 const EXPECTED_KEY='lifeapps-todays-plan-expected-build',MAX_RETRIES=3;
 let inFlight=false,available=null,retryTimer=0,checkTimer=0,lastChecked=0,failures=0,expectedRetry=null;
 const log=(...args)=>console.debug('[Today Plan updates]',...args);
@@ -633,7 +633,7 @@ return {create};
 const KEY='lifeapps-todays-plan-events-v1',root=document.getElementById('eventQuarters'),dialog=document.getElementById('eventEditor'),form=document.getElementById('eventForm'),title=document.getElementById('eventTitleInput'),date=document.getElementById('eventDateInput'),notes=document.getElementById('eventNotesInput'),error=document.getElementById('eventError'),deleteButton=document.getElementById('eventEditorDelete');
 const today=new Date(),dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
 const currentQ=today.getFullYear()*4+Math.floor(today.getMonth()/3),dayFmt=new Intl.DateTimeFormat(undefined,{weekday:'short',day:'numeric',month:'short'});
-let events=[],editing=null,selectedQ=currentQ,calendarMode='quarter',selectedMonth=today.getFullYear()*12+today.getMonth();
+let events=[],editing=null,selectedQ=currentQ,calendarMode='month',selectedMonth=today.getFullYear()*12+today.getMonth();
 try{const raw=JSON.parse(PlanStorage.read(KEY)||'[]');if(Array.isArray(raw))events=raw.filter(e=>e&&typeof e.id==='string'&&typeof e.title==='string'&&typeof e.note==='string'&&typeof e.date==='string')}catch(e){console.warn('Events could not load',e)}
 function quarterId(k){const [y,m]=k.split('-').map(Number);return y*4+Math.floor((m-1)/3)}
 function save(next){if(!PlanStorage.write(KEY,JSON.stringify(next))){PlanStorage.notice();return false}events=next;render();return true}
