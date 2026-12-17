@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<meta name="lifeapps-build" content="1.7.5.1">
+<meta name="lifeapps-build" content="1.7.5.2">
 <title>BLOKK | Life Apps</title>
 <meta name="description" content="BLOKK is a simple, bold space for your daily tasks, weekly plans, notes, projects and events, with voice capture.">
 <link rel="canonical" href="https://pprashil26.github.io/sharpie/">
@@ -122,6 +122,13 @@ body.blokk-dialog-open .tasks-back-to-top{display:none!important}
 .next-actions-save-status{margin:0 0 8px;font:800 10px Arial,sans-serif;color:#777;letter-spacing:.04em}
 .blokk-search-trigger{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:40px;padding:4px;border:0;background:transparent;color:#111;cursor:pointer}.blokk-global-search{width:min(540px,calc(100% - 20px));max-height:86dvh;overflow:auto;border:1px solid #ddd;border-radius:8px;background:#fff;color:#111;padding:18px;box-sizing:border-box}.blokk-global-search::backdrop{background:#0007}.blokk-search-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.blokk-search-top h2{font:900 24px var(--marker);margin:0}.blokk-search-top button{border:0;background:transparent;color:#111;font:28px Arial,sans-serif;min-width:42px;min-height:42px}.blokk-global-search input[type=search]{width:100%;padding:11px;border:1px solid #ccc;border-radius:3px;background:#fff;color:#111;font:16px Arial,sans-serif}.blokk-search-filter{display:flex;align-items:center;gap:10px;margin:10px 0}.blokk-search-filter label{font:800 10px Arial,sans-serif;color:#888}.blokk-search-filter select{min-height:38px;border:0;background:#fff;color:#111;font:800 11px Arial,sans-serif}.blokk-global-search #blokkSearchStatus{font:12px Arial,sans-serif;color:#777}.blokk-search-group{font:900 15px var(--marker);margin:15px 0 4px;padding-top:9px;border-top:1px solid #ddd}.blokk-search-result{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #eee;padding:9px 0;background:#fff;color:#111}.blokk-search-title{display:block;font:900 19px/1.2 var(--marker);overflow-wrap:anywhere}.blokk-search-meta,.blokk-search-snippet{display:block;font:11px/1.4 Arial,sans-serif;color:#777;overflow-wrap:anywhere;margin-top:3px}.blokk-search-snippet{color:#555}.blokk-global-search #blokkSearchMore{display:block;margin:12px auto;border:0;background:#fff;color:#111;font:800 11px Arial,sans-serif;min-height:42px}.blokk-global-search #blokkSearchMore[hidden]{display:none!important}
 .events-heading-controls{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}.events-view-toggle{display:inline-flex;align-items:center;gap:1px;white-space:nowrap}.events-view-choice{border:0;background:transparent;color:#888;padding:5px 4px;min-height:34px;font:900 11px/1 var(--marker)}.events-view-choice.selected{color:#111;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}.events-single-month .events-months{display:block!important}.events-single-month .events-months>div[hidden]{display:none!important}.events-single-month .events-months>div:not([hidden]){width:100%;max-width:none;box-sizing:border-box}.events-single-month .events-month-name{font-size:18px}.events-single-month .events-days{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.events-single-month .events-day{min-height:44px;font-size:19px;font-weight:900}.events-single-month .events-quarter-heading{gap:6px}@media(max-width:380px){.events-heading-controls{gap:3px}.events-view-choice{font-size:10px;padding:4px 2px}.events-single-month .events-days{gap:2px}.events-single-month .events-day{min-height:40px;font-size:17px}}
+/* V1.7.5.2: compact single-month calendar, 19px dates retained. */
+.events-single-month .events-year,.events-single-month .events-month-name{display:none!important}
+.events-single-month .events-days{gap:2px 2px}
+.events-single-month .events-day{min-height:32px;font-size:19px;font-weight:900;padding:2px 0;line-height:1.25}
+.events-single-month .events-quarter-heading{margin-bottom:5px}
+.events-single-month .events-quarter-label{white-space:nowrap}
+@media(max-width:380px){.events-single-month .events-day{min-height:32px;font-size:19px;padding:2px 0}.events-single-month .events-days{gap:2px 2px}}
 </style>
 <link rel="icon" type="image/png" href="blokk-favicon-v1441.png">
 <link rel="apple-touch-icon" sizes="180x180" href="blokk-apple-touch-icon-v1441.png">
@@ -560,7 +567,7 @@ backup.addEventListener('click',makeBackup);restore.addEventListener('click',cho
 
 <script>
 (()=>{'use strict';
-const VERSION='1.7.5.1',button=document.getElementById('updateAvailable');
+const VERSION='1.7.5.2',button=document.getElementById('updateAvailable');
 const EXPECTED_KEY='lifeapps-todays-plan-expected-build',MAX_RETRIES=3;
 let inFlight=false,available=null,retryTimer=0,checkTimer=0,lastChecked=0,failures=0,expectedRetry=null;
 const log=(...args)=>console.debug('[Today Plan updates]',...args);
@@ -654,7 +661,7 @@ function render(){
  const label=document.createElement('span');label.className='quarter-current-label';label.textContent=calendarMode==='month'?new Intl.DateTimeFormat(undefined,{month:'long',year:'numeric'}).format(new Date(Math.floor(selectedMonth/12),selectedMonth%12,1,12)).toUpperCase():'Q'+(selectedQ%4+1)+' · '+Math.floor(selectedQ/4);label.setAttribute('aria-live','polite');
  const next=button('›','quarter-arrow',()=>navigate(1));next.setAttribute('aria-label',calendarMode==='month'?'Next month':'Next quarter');
  nav.append(prev,label,next);root.append(nav);
- const section=quarter(calendarMode==='month'?Math.floor(selectedMonth/3):selectedQ);section.classList.add('quarter-visible');if(calendarMode==='month'){section.classList.add('events-single-month');const monthIndex=selectedMonth%12;const yearValue=Math.floor(selectedMonth/12);section.querySelector('.events-quarter-label').textContent=new Intl.DateTimeFormat(undefined,{month:'long',year:'numeric'}).format(new Date(yearValue,monthIndex,1,12)).toUpperCase();const months=section.querySelectorAll('.events-months > div');months.forEach((m,i)=>{m.hidden=(Math.floor(monthIndex/3)*3+i)!==monthIndex});}root.append(section);root.append(archive);
+ const section=quarter(calendarMode==='month'?Math.floor(selectedMonth/3):selectedQ);section.classList.add('quarter-visible');if(calendarMode==='month'){section.classList.add('events-single-month');const monthIndex=selectedMonth%12;const yearValue=Math.floor(selectedMonth/12);section.querySelector('.events-quarter-label').textContent=new Intl.DateTimeFormat(undefined,{month:'short',year:'numeric'}).format(new Date(yearValue,monthIndex,1,12)).toUpperCase();const months=section.querySelectorAll('.events-months > div');months.forEach((m,i)=>{m.hidden=(Math.floor(monthIndex/3)*3+i)!==monthIndex});}root.append(section);root.append(archive);
  const heading=document.createElement('h2');heading.className='events-upcoming-heading';heading.textContent='UPCOMING EVENTS ('+upcoming.length+')';root.append(heading);
  if(upcoming.length)root.append(eventList(upcoming));else{const empty=document.createElement('p');empty.className='events-empty';empty.textContent='No upcoming events.';root.append(empty)}
 }
